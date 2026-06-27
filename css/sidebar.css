@@ -1,0 +1,137 @@
+.app-container { display: flex; flex: 1; min-height: 0; }
+.sidebar { width: 260px; background: var(--bg-sidebar); color: var(--sb-text); padding: 1.5rem 1rem; display: flex; flex-direction: column; z-index: 100; margin: 1rem 0 1rem 1rem; border-radius: 20px; }
+.logo-container { margin-bottom: 1.75rem; padding-left: 0.5rem; -webkit-app-region: drag; }
+.logo-name { font-size: 1.5rem; font-weight: 800; color: #ffffff; }
+.logo-name span { color: var(--sb-active); }
+.logo-sub { font-family: var(--mono); font-size: 0.65rem; color: #555; }
+
+.sb-group { margin-bottom: 1.25rem; }
+.sb-label { font-size: 0.6rem; color: #555; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.4rem; padding-left: 0.75rem; font-weight: 700; }
+
+/* ITEM DEL MENÚ LATERAL - COMPACTADO Y ESTILIZADO */
+.sb-item { 
+  display: flex; 
+  align-items: center; 
+  gap: 0.6rem; 
+  padding: 0.5rem 1rem; /* FIX: Reducido de 0.7rem a 0.5rem para achicar el alto del hover y que no queden separados */
+  border-radius: 100px; 
+  cursor: pointer; 
+  font-size: 0.85rem; 
+  font-weight: 500; 
+  margin-bottom: 0.2rem; 
+  -webkit-app-region: no-drag; 
+  transition: background 0.15s ease, color 0.15s ease; 
+  position: relative;
+}
+
+.sb-item > i { 
+  font-size: 0.95rem;
+  transition: transform 0.2s cubic-bezier(0.1, 0.9, 0.2, 1); 
+  display: flex;
+  align-items: center;
+}
+
+.sb-item span {
+  padding-left: 0.2rem; 
+  flex: 1; 
+  white-space: nowrap; 
+  overflow: hidden; 
+  text-overflow: ellipsis;
+}
+
+.sb-item:hover:not(.active) { background: rgba(255, 255, 255, 0.05); color: #fff; }
+.sb-item:hover > i { transform: scale(1.05); } 
+
+/* Botón Activo Amarillo Flybondi */
+.sb-item.active { 
+  background: var(--sb-active); 
+  color: var(--sb-active-txt); 
+  font-weight: 600; 
+}
+
+/* CONTENEDOR DE ACCIONES (Lápiz y Tacho) - REDUCIDO */
+.sb-actions { 
+  display: flex; 
+  gap: 0.15rem; 
+  margin-left: auto; 
+  opacity: 0; 
+  transform: scale(0.95) translateX(3px);
+  transition: opacity 0.12s ease, transform 0.12s ease;
+  background: rgba(255, 255, 255, 0.2); 
+  padding: 1px;
+  border-radius: 20px;
+}
+
+.sb-item.active .sb-actions {
+  background: rgba(0, 0, 0, 0.08);
+}
+
+.sb-item:hover .sb-actions { 
+  opacity: 1; 
+  transform: scale(1) translateX(0);
+}
+
+.sb-actions i { 
+  display: grid;
+  place-items: center;
+  width: 20px; /* Achicado de 24px a 20px para que encaje perfecto en el hover bajo */
+  height: 20px;
+  border-radius: 50%;
+  font-size: 0.75rem; 
+  color: inherit;
+  transition: background 0.12s ease, scale 0.12s ease, color 0.12s ease;
+}
+
+.sb-actions i:hover { scale: 1.1; }
+
+.sb-item:not(.active) .sb-actions i:hover { background: rgba(255, 255, 255, 0.15); color: #fff; }
+.sb-item.active .sb-actions i:hover { background: rgba(0, 0, 0, 0.15); }
+
+.sb-actions .bi-trash:hover { color: #ef4444 !important; background: rgba(239, 68, 68, 0.15) !important; }
+.sb-actions .bi-pencil:hover { color: #3b82f6 !important; background: rgba(59, 130, 246, 0.15) !important; }
+
+/* BOTÓN "CARGAR ACCESO" */
+.action-btn { 
+  margin-top: auto; 
+  margin-bottom: 0.75rem; /* Separación respecto a la base del pie */
+  background: transparent; 
+  border: 1px solid var(--sb-active); 
+  color: var(--sb-active); 
+  padding: 0.55rem; 
+  border-radius: 10px; 
+  cursor: pointer; 
+  display: flex; 
+  align-items: center; 
+  justify-content: center; 
+  gap: 0.5rem; 
+  font-size: 0.85rem; 
+  transition: 0.15s; 
+  -webkit-app-region: no-drag;
+}
+.action-btn:hover { background: var(--sb-active); color: #000; transform: translateY(-1px); }
+
+/* FOOTER DE IMPORTAR/EXPORTAR - CALIBRADO NATIVO */
+.sidebar-footer { 
+  display: flex; 
+  gap: 0.5rem; 
+  margin-top: 0; 
+  padding-top: 0.25rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.05); /* Línea divisoria muy sutil */
+}
+
+.icon-btn { 
+  flex: 1; 
+  background: rgba(255, 255, 255, 0.04); 
+  color: var(--sb-text); 
+  border: none; 
+  padding: 0.55rem; /* Aumentado sutilmente para centrar el peso visual abajo */
+  border-radius: 8px; 
+  cursor: pointer; 
+  font-size: 0.8rem; 
+  transition: all 0.15s ease; 
+  display: flex; 
+  justify-content: center; 
+  align-items: center; 
+  gap: 0.4rem; 
+}
+.icon-btn:hover { background: rgba(255, 255, 255, 0.08); color: #fff; }

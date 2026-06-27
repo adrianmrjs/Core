@@ -1,0 +1,38 @@
+{
+  "name": "flybondi-it-launcher",
+  "version": "1.0.0",
+  "description": "Portal de Accesos y Productividad IT — Flybondi",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "electron": "^30.0.0",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "com.flybondi.it.launcher",
+    "productName": "Flybondi IT Launcher",
+    "win": {
+      "icon": "icon.ico",
+      "target": [
+        "nsis"
+      ],
+      "requestedExecutionLevel": "asInvoker"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Flybondi IT Launcher",
+      "installerIcon": "icon.ico",
+      "uninstallerIcon": "icon.ico"
+    },
+    "directories": {
+      "output": "dist"
+    }
+  }
+}

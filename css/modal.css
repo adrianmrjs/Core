@@ -1,0 +1,127 @@
+dialog { 
+  margin: auto; 
+  padding: 0; 
+  border: none; 
+  border-radius: 20px; 
+  background: var(--bg-main); 
+  width: 90%; 
+  max-width: 500px; 
+  box-shadow: 0 25px 50px rgba(0,0,0,0.4); 
+  color: var(--txt-main); 
+  z-index: 1000; 
+  overflow: hidden; 
+}
+
+dialog::backdrop { background: transparent; backdrop-filter: none; }
+
+dialog[open] { 
+  animation: modalScaleUp 0.15s cubic-bezier(0.1, 0.9, 0.2, 1) forwards; 
+  display: flex; 
+  flex-direction: column; 
+  max-height: 520px; 
+}
+
+@keyframes modalScaleUp { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+dialog form, .modal-content-wrap { display: flex; flex-direction: column; flex: 1; min-height: 0; }
+
+.modal-header { 
+  padding: 1rem 1.25rem; 
+  border-bottom: 1px solid var(--line); 
+  display: flex; 
+  align-items: center; 
+  justify-content: space-between; 
+  background: var(--card-bg); 
+  flex-shrink: 0; 
+}
+
+.close-btn { background: var(--bg-main); border: none; width: 26px; height: 28px; border-radius: 50%; cursor: pointer; color: var(--txt-main); display: grid; place-items: center; transition: 0.1s;}
+.modal-title-wrap { font-weight: 700; display: flex; align-items: center; gap: 0.5rem; font-size: 1rem; }
+.modal-title-wrap i { display: flex; align-items: center; margin-top: 1px; font-size: 1.1rem; }
+
+.modal-body { 
+  padding: 1.25rem; 
+  overflow-y: auto; 
+  flex: 1; 
+}
+
+.modal-footer { 
+  padding: 1rem 1.25rem; 
+  border-top: 1px solid var(--line); 
+  background: var(--card-bg); 
+  flex-shrink: 0; 
+  display: flex; 
+  gap: 0.75rem; 
+}
+
+.form-group { 
+  margin-bottom: 0.85rem; 
+}
+
+.form-group label { 
+  display: block; 
+  font-size: 0.75rem; 
+  font-weight: 600; 
+  color: var(--txt-sec); 
+  margin-bottom: 0.3rem; 
+}
+
+.form-control { 
+  width: 100%; 
+  padding: 0.55rem 0.75rem; 
+  border-radius: 8px; 
+  border: 1px solid var(--card-border); 
+  background: var(--card-bg); 
+  color: var(--txt-main); 
+  font-family: inherit; 
+  font-size: 0.85rem; 
+  transition: 0.15s;
+}
+.form-control:focus { outline: 2px solid var(--sb-active); border-color: transparent; }
+
+@keyframes glowPulse { 0% { box-shadow: 0 0 0 0px var(--sb-active); border-color: var(--sb-active); } 50% { box-shadow: 0 0 0 4px rgba(255, 204, 0, 0.4); border-color: var(--sb-active); } 100% { box-shadow: 0 0 0 0px rgba(255, 204, 0, 0); border-color: var(--card-border); } }
+.glow-pulse { animation: glowPulse 1.5s ease-out; border-color: var(--sb-active); }
+
+.btn-submit { background: var(--sb-active); color: var(--sb-active-txt); border: none; padding: 0.65rem; border-radius: 8px; font-weight: 600; cursor: pointer; width: 100%; font-size: 0.85rem; transition: 0.15s; }
+.btn-submit:hover { filter: brightness(0.95); transform: translateY(-1px); }
+
+.type-selector { display: flex; gap: 0.5rem; }
+.type-label { flex: 1; text-align: center; padding: 0.5rem; border: 1px solid var(--card-border); border-radius: 8px; background: var(--card-bg); cursor: pointer; font-size: 0.8rem; font-weight: 600; transition: 0.2s; color: var(--txt-sec); }
+.type-label input { display: none; }
+.type-label:has(input:checked) { background: var(--sb-active); color: var(--sb-active-txt); border-color: var(--sb-active); }
+
+.icon-grid { 
+  display: grid; 
+  grid-template-columns: repeat(7, 1fr); 
+  gap: 0.4rem; 
+  margin-top: 0.4rem; 
+}
+
+.icon-pick { 
+  font-size: 1.15rem; 
+  display: grid; 
+  place-items: center; 
+  padding: 0.45rem; 
+  border-radius: 6px; 
+  cursor: pointer; 
+  border: 1px solid var(--card-border); 
+  transition: 0.2s; 
+  background: var(--card-bg); 
+  color: var(--txt-sec); 
+}
+.icon-pick:hover { background: var(--bg-main); color: var(--txt-main); }
+.icon-pick.active { background: var(--sb-active); color: var(--sb-active-txt); border-color: var(--sb-active); transform: scale(1.05); }
+
+.toast { position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%) translateY(100px); background: var(--txt-main); color: var(--bg-main); padding: 0.75rem 1.5rem; border-radius: 100px; font-weight: 600; font-size: 0.85rem; opacity: 0; transition: 0.3s cubic-bezier(0.2, 0.8, 0.2, 1); z-index: 2000; box-shadow: 0 10px 25px rgba(0,0,0,0.2); pointer-events: none;}
+.toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+.close-btn * { 
+  pointer-events: none !important; 
+}
+
+/* NUEVO: ESTILOS PARA EL SWITCH (INTERRUPTOR) DEL MODAL DE CONFIGURACIÓN */
+.switch { position: relative; display: inline-block; width: 44px; height: 24px; }
+.switch input { opacity: 0; width: 0; height: 0; }
+.slider { position: absolute; cursor: pointer; inset: 0; background-color: var(--card-border); transition: .2s; border-radius: 24px; }
+.slider:before { position: absolute; content: ""; height: 18px; width: 18px; left: 3px; bottom: 3px; background-color: white; transition: .2s; border-radius: 50%; box-shadow: 0 2px 4px rgba(0,0,0,0.2); }
+input:checked + .slider { background-color: var(--sb-active); }
+input:checked + .slider:before { transform: translateX(20px); background-color: var(--sb-active-txt); }

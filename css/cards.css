@@ -1,0 +1,133 @@
+/* Grilla compacta optimizada */
+.grid { 
+  display: grid; 
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); 
+  gap: 0.75rem; 
+  margin-bottom: 2rem;
+}
+
+.breadcrumb-title { font-size: 1.3rem; font-weight: 700; margin-bottom: 1.5rem; color: var(--txt-main); display: flex; align-items: center; gap: 0.5rem; }
+.breadcrumb-title .bi-chevron-right { font-size: 0.9rem; color: var(--txt-muted); margin: 0 0.2rem; }
+.breadcrumb-title .link { color: var(--txt-sec); cursor: pointer; transition: 0.2s; }
+.breadcrumb-title .link:hover { color: var(--sb-active); }
+.section-subtitle { font-size: 0.85rem; color: var(--txt-sec); text-transform: uppercase; letter-spacing: 1px; font-weight: 700; margin: 0 0 1rem 0; display: flex; align-items: center; gap: 0.5rem; }
+
+/* La tarjeta ahora es flexible y distribuye el espacio verticalmente */
+.card { 
+  background: var(--card-bg); 
+  border: 1px solid var(--card-border); 
+  border-radius: var(--r-card); 
+  padding: 0.85rem; 
+  display: flex; 
+  align-items: center; 
+  gap: 0.75rem; 
+  text-decoration: none; 
+  color: inherit; 
+  box-shadow: var(--card-shadow); 
+  transition: all 0.15s ease; 
+  position: relative;
+  min-height: 72px;
+}
+
+.card:hover { 
+  transform: translateY(-2px); 
+  box-shadow: var(--card-hover-sh); 
+  border-color: var(--txt-sec); 
+}
+
+.fav-box { 
+  width: 36px; 
+  height: 36px; 
+  display: grid; 
+  place-items: center; 
+  border-radius: 10px; 
+  background: var(--bg-main); 
+  border: 1px solid var(--card-border); 
+  font-size: 1.1rem; 
+  flex-shrink: 0; 
+}
+.fav-box img { width: 18px; height: 18px; object-fit: contain; opacity: 0; transition: 0.2s; }
+.fav-box img.loaded { opacity: 1; }
+
+/* El cuerpo ahora tiene un padding derecho para que el texto NUNCA se choque con los botones */
+.card-body { 
+  flex: 1; 
+  min-width: 0;
+  padding-right: 20px; /* Margen de seguridad anti-colisión */
+}
+
+.card-name { 
+  font-size: 0.85rem; 
+  font-weight: 600; 
+  color: var(--txt-main); 
+  white-space: nowrap; 
+  overflow: hidden; 
+  text-overflow: ellipsis; 
+}
+
+.card-domain { 
+  font-family: var(--mono); 
+  font-size: 0.65rem; 
+  color: var(--txt-sec); 
+  white-space: nowrap; 
+  overflow: hidden; 
+  text-overflow: ellipsis; 
+  margin-top: 2px; 
+}
+
+.tag-container { display: flex; gap: 0.3rem; margin-top: 0.3rem; flex-wrap: wrap; }
+.tag-badge { background: var(--bg-main); border: 1px solid var(--line); font-size: 0.6rem; padding: 2px 6px; border-radius: 4px; color: var(--txt-sec); text-transform: uppercase; letter-spacing: 0.5px; }
+
+.folder-card { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: var(--r-card); padding: 0.85rem 1rem; display: flex; align-items: center; gap: 0.85rem; cursor: pointer; box-shadow: var(--card-shadow); transition: all 0.15s ease; border: 1px solid var(--card-border); }
+.folder-card:hover { transform: translateY(-2px); box-shadow: var(--card-hover-sh); border-color: var(--sb-active); }
+.folder-icon { font-size: 1.5rem; color: #d97706; }
+
+/* FIX DE POSICIONAMIENTO: Los botones ahora se alinean al centro vertical a la derecha, tapando el fondo blanco sutilmente al hacer hover */
+.card-actions { 
+  position: absolute; 
+  top: 50%;
+  right: 0.5rem; 
+  transform: translateY(-50%);
+  display: flex; 
+  gap: 0.2rem; 
+  opacity: 0; 
+  transition: opacity 0.12s ease;
+  background: var(--card-bg); /* Oculta el texto que quede por detrás en el hover */
+  padding-left: 0.5rem;
+  border-radius: 8px;
+}
+
+/* Al pasar el mouse, los botones aparecen limpios sin pisar nada */
+.card:hover .card-actions { 
+  opacity: 1; 
+}
+
+.action-icon { 
+  background: var(--card-bg); 
+  border: 1px solid var(--card-border); 
+  cursor: pointer; 
+  font-size: 0.75rem; 
+  width: 24px; 
+  height: 24px; 
+  border-radius: 6px; /* Bordes cuadrados suaves a juego con el estilo premium */
+  display: grid; 
+  place-items: center; 
+  color: var(--txt-sec); 
+  transition: all 0.1s;
+}
+.action-icon:hover { background: var(--bg-main); color: var(--txt-main); }
+.action-icon.fav-btn.is-fav { color: var(--sb-active); }
+.action-icon.del-btn:hover { color: #ef4444; border-color: #fee2e2; background: #fee2e2; }
+.action-icon.edit-btn:hover { color: #3b82f6; border-color: #dbeafe; background: #dbeafe; }
+
+#mini-results { display: none; padding: 1rem 1.5rem 1.5rem 1.5rem; overflow-y: hidden; flex: 1; -webkit-app-region: no-drag; }
+body.mini-results-mode #mini-results { display: block; }
+.mini-item { display: flex; align-items: center; gap: 1rem; padding: 0.75rem 1rem; border-radius: 14px; cursor: pointer; color: var(--txt-main); text-decoration: none; transition: 0.2s cubic-bezier(0.1, 0.9, 0.2, 1); margin-bottom: 0.5rem; border: 1px solid var(--card-border); background: var(--card-bg); box-shadow: 0 2px 4px rgba(0,0,0,0.02); }
+.mini-item:last-child { margin-bottom: 0; }
+.mini-item:hover { border-color: var(--txt-sec); transform: translateY(-2px); box-shadow: 0 6px 12px rgba(0,0,0,0.05); }
+[data-theme="dark"] .mini-item { border-color: var(--line); }
+[data-theme="dark"] .mini-item:hover { border-color: var(--txt-sec); }
+.mini-item.keyboard-focus, .card.keyboard-focus, .folder-card.keyboard-focus { outline: 2px solid var(--sb-active) !important; background: var(--card-bg) !important; border-color: var(--sb-active) !important; transform: translateY(-2px); box-shadow: 0 6px 12px rgba(255, 204, 0, 0.1); }
+.mini-item .fav-box { width: 36px; height: 36px; border-radius: 10px; }
+.mini-item img { width: 18px; height: 18px; }
+.mini-label { font-size: 0.65rem; color: var(--txt-sec); text-transform: uppercase; letter-spacing: 1px; font-weight: 700; margin: 0 0 0.75rem 0; }

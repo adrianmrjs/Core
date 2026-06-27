@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Core — Workspace</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet"/>
+
+<link rel="stylesheet" href="./css/main.css" />
+<link rel="stylesheet" href="./css/sidebar.css" />
+<link rel="stylesheet" href="./css/cards.css" />
+<link rel="stylesheet" href="./css/modal.css" />
+
+</head>
+<body class="mini-mode">
+
+<div class="launcher-box" id="lbox">
+
+  <dialog id="confirmModal">
+    <div class="modal-content-wrap">
+      <div class="modal-header">
+        <div class="modal-title-wrap"><i class="bi bi-exclamation-triangle-fill" style="color:#ef4444;"></i> Confirmar acción</div>
+        <button class="close-btn" onclick="closeModal('confirmModal')"><i class="bi bi-x-lg"></i></button>
+      </div>
+      <div class="modal-body"><p id="confirmText" style="margin-bottom: 0; font-size: 0.9rem;"></p></div>
+      <div class="modal-footer">
+        <button type="button" class="btn-submit" style="background:var(--card-border); color:var(--txt-main);" onclick="closeModal('confirmModal')">Cancelar</button>
+        <button type="button" class="btn-submit" style="background:#ef4444; color:#fff;" id="confirmBtn">Sí, eliminar</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="pinModal">
+    <div class="modal-content-wrap">
+      <div class="modal-header">
+        <div class="modal-title-wrap"><i class="bi bi-shield-lock-fill" style="color:#3b82f6;"></i> Seguridad</div>
+        <button class="close-btn" type="button" onclick="closeModal('pinModal')"><i class="bi bi-x-lg"></i></button>
+      </div>
+      <div class="modal-body" style="text-align: center;">
+        <p style="font-size: 0.9rem; color: var(--txt-sec); margin-bottom: 1rem;">Ingresá el PIN maestro para modificar el catálogo.</p>
+        <input type="password" id="pinInput" class="form-control" maxlength="4" placeholder="••••" style="text-align: center; font-size: 2rem; letter-spacing: 0.5rem; width: 120px; margin: 0 auto;" autocomplete="off">
+        <div id="pinError" style="color: #ef4444; font-size: 0.8rem; margin-top: 0.5rem; display: none;">PIN incorrecto</div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-submit" style="background:#3b82f6; color:#fff; width: 100%;" id="verifyPinBtn">Verificar Acceso</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="settingsModal">
+    <div class="modal-content-wrap">
+      <div class="modal-header">
+        <div class="modal-title-wrap"><i class="bi bi-gear-fill" style="color:var(--txt-sec);"></i> Ajustes del Sistema</div>
+        <button type="button" class="close-btn" onclick="closeModal('settingsModal')"><i class="bi bi-x-lg"></i></button>
+      </div>
+      <form id="settingsForm" class="modal-body">
+        <div class="form-group" style="display: flex; justify-content: space-between; align-items: center;">
+          <label style="margin: 0; font-size: 0.9rem; color: var(--txt-main);">Requerir PIN de seguridad</label>
+          <label class="switch">
+            <input type="checkbox" id="settingPinActive">
+            <span class="slider"></span>
+          </label>
+        </div>
+        
+        <div class="form-group" id="pinConfigGroup" style="margin-top: 1rem;">
+          <label>PIN de Acceso (4 dígitos)</label>
+          <input type="password" id="settingNewPin" class="form-control" maxlength="4" pattern="[0-9]*" placeholder="Ej: 1735">
+        </div>
+
+        <hr style="border: 0; border-top: 1px solid var(--line); margin: 1.5rem 0;">
+        
+        <div class="form-group">
+          <label>Idioma del Programa</label>
+          <select id="settingLang" class="form-control">
+            <option value="es">Español</option>
+            <option value="en">English (Inglés)</option>
+          </select>
+        </div>
+      </form>
+      <div class="modal-footer">
+        <button type="button" class="btn-submit" id="saveSettingsBtn" style="background:#3b82f6; color:#fff;">Guardar Cambios</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="commandRunModal">
+    <form id="commandRunForm">
+      <div class="modal-header">
+        <div class="modal-title-wrap"><i class="bi bi-terminal" style="color:#10b981;"></i> <span id="cmdRunTitle">Ejecutar Comando</span></div>
+        <button class="close-btn" type="button" onclick="closeModal('commandRunModal')"><i class="bi bi-x-lg"></i></button>
+      </div>
+      <div class="modal-body" id="commandRunInputs" style="max-height: 50vh; overflow-y: auto;">
+        </div>
+      <div class="modal-footer"><button type="submit" class="btn-submit" style="background:#10b981; color:#fff;">Generar Texto</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="commandResultModal">
+    <div class="modal-content-wrap">
+      <div class="modal-header">
+        <div class="modal-title-wrap"><i class="bi bi-check-circle" style="color:#10b981;"></i> Resultado</div>
+        <button class="close-btn" type="button" onclick="closeModal('commandResultModal')"><i class="bi bi-x-lg"></i></button>
+      </div>
+      <div class="modal-body">
+        <textarea id="commandResultText" class="form-control" style="height: 150px; resize: none; font-family: var(--mono); font-size: 0.85rem;" readonly></textarea>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-submit" style="background:var(--card-border); color:var(--txt-main);" onclick="closeModal('commandResultModal')">Cancelar</button>
+        <button type="button" class="btn-submit" style="background:#3b82f6; color:#fff;" id="btnCopyCommand"><i class="bi bi-clipboard"></i> Copiar y Cerrar</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="editAreaModal">
+    <form id="editAreaForm">
+      <div class="modal-header">
+        <div class="modal-title-wrap"><i class="bi bi-pencil-square"></i> Editar Área</div>
+        <button class="close-btn" id="closeEditAreaModal" type="button"><i class="bi bi-x-lg"></i></button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="areaEditId"> <input type="hidden" id="areaEditOriginalName"> 
+        <div class="form-group"><label>Nombre del Área</label><input type="text" id="areaInputName" class="form-control" required></div>
+        <div class="form-group"><label>Ícono del Área</label><div id="iconPickerArea" class="icon-grid"></div></div>
+      </div>
+      <div class="modal-footer"><button type="submit" class="btn-submit" style="background:#3b82f6; color:#fff;">Guardar Cambios</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="addModal">
+    <form id="addForm">
+      <div class="modal-header">
+        <div class="modal-title-wrap"><i class="bi bi-plus-circle"></i> Nuevo Elemento</div>
+        <button class="close-btn" id="closeAddModal" type="button"><i class="bi bi-x-lg"></i></button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label>Tipo de Elemento</label>
+          <div class="type-selector">
+            <label class="type-label"><input type="radio" name="addType" value="web" checked> 🌐 Web</label>
+            <label class="type-label"><input type="radio" name="addType" value="local"> 💻 App Local</label>
+            <label class="type-label"><input type="radio" name="addType" value="command"> ⚡ Comando</label>
+          </div>
+        </div>
+        <div class="form-group"><label>Nombre</label><input type="text" id="newName" class="form-control" placeholder="Ej: Generador PNL o Jira" required></div>
+        
+        <div id="addGroupUrl">
+          <div class="form-group">
+            <label id="addUrlLabel">URL del sitio web</label>
+            <div style="display:flex; gap:0.5rem;">
+              <input type="text" id="newUrl" class="form-control" placeholder="https://..." required>
+              <button type="button" id="addBrowseBtn" class="btn-submit" style="width:auto; padding: 0 1rem; display:none; background:var(--card-border); color:var(--txt-main);"><i class="bi bi-folder2-open"></i></button>
+            </div>
+          </div>
+        </div>
+
+        <div id="addGroupCmd" style="display:none;">
+          <div class="form-group">
+            <label>Atajo de Búsqueda (Sin el 'c.')</label>
+            <input type="text" id="newCmdPrefix" class="form-control" placeholder="Ej: pnl">
+          </div>
+          <div class="form-group">
+            <label>Plantilla de Texto</label>
+            <p style="font-size: 0.75rem; color: var(--txt-sec); margin-top: -0.5rem; margin-bottom: 0.5rem;">
+              Armá tu comando uniendo textos fijos y variables.
+            </p>
+            
+            <div id="newCmdBuilder" style="display:flex; flex-direction:column; gap:0.5rem; max-height:150px; overflow-y:auto; padding:0.5rem; background:var(--bg-sec); border-radius:8px; border:1px solid var(--card-border);">
+              </div>
+
+            <div style="display:flex; gap:0.5rem; margin-top:0.5rem;">
+              <button type="button" class="btn-submit" style="flex:1; background:var(--card-border); color:var(--txt-main);" onclick="addCmdBlock('newCmdBuilder', 'text')"><i class="bi bi-fonts"></i> + Texto Base</button>
+              <button type="button" class="btn-submit" style="flex:1; background:rgba(16, 185, 129, 0.1); color:#10b981;" onclick="addCmdBlock('newCmdBuilder', 'var')"><i class="bi bi-input-cursor-text"></i> + Variable</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group"><label>Etiquetas (Opcional)</label><input type="text" id="newTags" class="form-control" placeholder="Ej: Crítico, Nube, Microsoft"></div>
+        <div style="display:flex; gap:1rem;">
+          <div class="form-group" style="flex:1;"><label>Área de Negocio</label><input type="text" id="newCat" class="form-control" required list="catList"></div>
+          <div class="form-group" style="flex:1;"><label>Subcarpeta</label><input type="text" id="newFolder" class="form-control" placeholder="Ej: Inteligencia" list="folderList"></div>
+        </div>
+        <div class="form-group"><label style="display:flex; justify-content:space-between;"><span>Ícono del Área</span></label><div id="iconPickerAdd" class="icon-grid"></div></div>
+        <datalist id="catList"></datalist><datalist id="folderList"></datalist>
+      </div>
+      <div class="modal-footer"><button type="submit" class="btn-submit">Guardar Elemento</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="editModal">
+    <form id="editForm">
+      <div class="modal-header">
+        <div class="modal-title-wrap"><i class="bi bi-pencil-square"></i> Editar Elemento</div>
+        <button class="close-btn" id="closeEditModal" type="button"><i class="bi bi-x-lg"></i></button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="editId"> 
+        <div class="form-group">
+          <label>Tipo de Elemento</label>
+          <div class="type-selector">
+            <label class="type-label"><input type="radio" name="editType" value="web" checked> 🌐 Web</label>
+            <label class="type-label"><input type="radio" name="editType" value="local"> 💻 App Local</label>
+            <label class="type-label"><input type="radio" name="editType" value="command"> ⚡ Comando</label>
+          </div>
+        </div>
+        <div class="form-group"><label>Nombre</label><input type="text" id="editName" class="form-control" required></div>
+        
+        <div id="editGroupUrl">
+          <div class="form-group">
+            <label id="editUrlLabel">URL del sitio web</label>
+            <div style="display:flex; gap:0.5rem;">
+              <input type="text" id="editUrl" class="form-control" required>
+              <button type="button" id="editBrowseBtn" class="btn-submit" style="width:auto; padding: 0 1rem; display:none; background:var(--card-border); color:var(--txt-main);"><i class="bi bi-folder2-open"></i></button>
+            </div>
+          </div>
+        </div>
+
+        <div id="editGroupCmd" style="display:none;">
+          <div class="form-group">
+            <label>Atajo de Búsqueda (Sin el 'c.')</label>
+            <input type="text" id="editCmdPrefix" class="form-control" placeholder="Ej: pnl">
+          </div>
+          <div class="form-group">
+            <label>Template (Constructor Visual)</label>
+            <div id="editCmdBuilder" style="display:flex; flex-direction:column; gap:0.5rem; max-height:150px; overflow-y:auto; padding:0.5rem; background:var(--bg-sec); border-radius:8px; border:1px solid var(--card-border);">
+              </div>
+            <div style="display:flex; gap:0.5rem; margin-top:0.5rem;">
+              <button type="button" class="btn-submit" style="flex:1; background:var(--card-border); color:var(--txt-main);" onclick="addCmdBlock('editCmdBuilder', 'text')"><i class="bi bi-fonts"></i> + Texto Base</button>
+              <button type="button" class="btn-submit" style="flex:1; background:rgba(16, 185, 129, 0.1); color:#10b981;" onclick="addCmdBlock('editCmdBuilder', 'var')"><i class="bi bi-input-cursor-text"></i> + Variable</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group"><label>Etiquetas (Opcional)</label><input type="text" id="editTags" class="form-control"></div>
+        <div style="display:flex; gap:1rem;">
+          <div class="form-group" style="flex:1;"><label>Área de Negocio</label><input type="text" id="editCat" class="form-control" required list="catListEdit"></div>
+          <div class="form-group" style="flex:1;"><label>Subcarpeta</label><input type="text" id="editFolder" class="form-control" list="folderListEdit"></div>
+        </div>
+        <div class="form-group"><label style="display:flex; justify-content:space-between;"><span>Ícono del Área</span></label><div id="iconPickerEdit" class="icon-grid"></div></div>
+        <datalist id="catListEdit"></datalist><datalist id="folderListEdit"></datalist>
+      </div>
+      <div class="modal-footer"><button type="submit" class="btn-submit" style="background:#3b82f6; color:#fff;">Actualizar Cambios</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="viewFolderModal">
+    <div class="modal-content-wrap">
+      <div class="modal-header">
+        <div class="modal-title-wrap" id="vf-title"><i class="bi bi-folder2-open" style="color:#d97706;"></i> Carpeta</div>
+        <button class="close-btn" id="closeFolderModal" type="button"><i class="bi bi-x-lg"></i></button>
+      </div>
+      <div class="modal-body" id="folder-grid"></div>
+    </div>
+  </dialog>
+
+  <header class="hd">
+    <div class="search-wrap">
+      <input type="search" class="search-input" id="q" placeholder="Buscar herramientas o dominios..." autocomplete="off" spellcheck="false"/>
+      <i class="bi bi-search search-ico"></i>
+    </div>
+    <div class="hd-right">
+      <button id="expand-btn" class="expand-btn" title="Expandir Portal"><i class="bi bi-arrows-angle-expand"></i> Portal</button>
+      <button id="theme-toggle" class="theme-btn"><i class="bi bi-moon-fill" id="theme-ico"></i></button>
+      <button id="min-btn" class="window-ctrl" title="Colapsar Portal"><i class="bi bi-dash-lg"></i></button>
+      <button id="close-btn" class="window-ctrl close" title="Ocultar Launcher"><i class="bi bi-x-lg"></i></button>
+    </div>
+  </header>
+
+  <div id="mini-results"></div>
+
+  <div class="app-container">
+    <aside class="sidebar">
+      <div class="logo-container">
+        <div class="logo-name">CORE<span>.</span></div>
+        <span class="logo-sub">Portal de Accesos</span>
+      </div>
+
+      <div class="sb-group" id="sb-main">
+        <div class="sb-label">Vistas Generales</div>
+        <div class="sb-item active" data-tab="home"><i class="bi bi-house-door-fill"></i> Inicio / Dash</div>
+        <div class="sb-item" data-tab="all"><i class="bi bi-collection-fill"></i> Todos los Accesos</div>
+      </div>
+
+      <div class="sb-group" style="flex:1; overflow-y:auto;">
+        <div class="sb-label" style="padding-right: 0.75rem;">ÁREAS</div>
+        <div id="sb-cats"></div>
+      </div>
+      
+      <button class="action-btn add" id="openAddModal"><i class="bi bi-plus-lg"></i> Cargar Elemento</button>
+      
+      <div class="sidebar-footer">
+        <button class="icon-btn" id="btnExport" title="Exportar Catálogo"><i class="bi bi-download"></i></button>
+        <button class="icon-btn" id="btnImport" title="Importar Catálogo"><i class="bi bi-upload"></i></button>
+        <button class="icon-btn" id="btnSettings" title="Configuración"><i class="bi bi-gear-fill"></i></button>
+      </div>
+    </aside>
+
+    <div class="main-wrapper">
+      <main class="page">
+        <div class="breadcrumb-title" id="page-title">Inicio</div>
+        <div id="container"></div>
+        <div class="empty" id="empty"><i class="bi bi-search" style="font-size:2rem; display:block; margin-bottom:0.5rem;"></i><p>Sin resultados disponibles</p></div>
+      </main>
+    </div>
+  </div>
+
+  <div id="toast" class="toast">Notificación</div>
+</div>
+
+<script src="./js/state.js"></script>
+<script src="./js/ui.js"></script>
+<script src="./js/app.js"></script>
+
+</body>
+</html>
